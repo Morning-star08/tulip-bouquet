@@ -612,6 +612,11 @@ class Painter:
         self.dust_speed = rng.integers(1, 3, DUST_COUNT)
         dust_font = load_font(max(8, round(DUST_SIZE * self.k)))
         self.dust_glyphs = [dust_font.render(ch, True, DUST_COLOR).convert_alpha() for ch in ".+*"]
+        self.dedication = "A small digital bouquet for you"
+        self.dedication_kicker_font = pygame.font.Font(
+            pygame.font.match_font(FONT_NAMES), max(12, round(19 * self.k)))
+        self.dedication_name_font = pygame.font.Font(
+            pygame.font.match_font("georgia,timesnewroman,serif"), max(28, round(48 * self.k)))
 
     def _build_atlas(self, font: pygame.font.Font) -> None:
         chars = sorted(set("".join(t for group in TOKENS for t in group)))
@@ -648,8 +653,43 @@ class Painter:
         self._draw_rays(phase, min(t, 1.0))
         self.canvas.blit(self.mask, (0, 0), special_flags=pygame.BLEND_RGB_MAX)
         self._draw_dust(phase, min(t, 1.0), material)
+        self._draw_dedication(seconds)
         self._draw_hud(bloom, int((char != self.blank).sum()))
         return self.canvas
+
+    def _draw_dedication(self, seconds: float) -> None:
+        """Write a personal title over the bouquet as its opening forms."""
+        fade_in = float(smoothstep(0.0, 0.45, seconds))
+        fade_out = 1.0 - float(smoothstep(7.0, 8.0, seconds))
+        alpha = round(238 * fade_in * fade_out)
+        if alpha <= 0:
+            return
+
+        first = self.dedication[:max(0, min(len(self.dedication), int((seconds - 0.35) * 23)))]
+        name_start = 1.85
+        name = "Nozu Bhuku"[:max(0, min(10, int((seconds - name_start) * 11)))]
+        if not first and not name:
+            return
+
+        surface = pygame.Surface(self.size, pygame.SRCALPHA)
+        center_x = self.size[0] // 2
+        y = round(self.size[1] * 0.115)
+        if first:
+            label = self.dedication_kicker_font.render(first, True, (255, 235, 215))
+            label.set_alpha(alpha)
+            surface.blit(label, label.get_rect(center=(center_x, y)))
+        if name:
+            signature = self.dedication_name_font.render(name, True, (255, 190, 191))
+            signature.set_alpha(alpha)
+            surface.blit(signature, signature.get_rect(center=(center_x, y + round(48 * self.k))))
+        if seconds > name_start + 0.9:
+            sparkle_alpha = round(alpha * (0.55 + 0.45 * math.sin(seconds * 3.2)))
+            sx, sy = center_x, y + round(81 * self.k)
+            pygame.draw.polygon(surface, (255, 218, 167, sparkle_alpha),
+                                ((sx, sy - 8), (sx + 2, sy - 2), (sx + 8, sy),
+                                 (sx + 2, sy + 2), (sx, sy + 8), (sx - 2, sy + 2),
+                                 (sx - 8, sy), (sx - 2, sy - 2)))
+        self.canvas.blit(surface, (0, 0))
 
     def _draw_rays(self, phase: float, t: float) -> None:
         angle, fade, halo = self.ray_map
