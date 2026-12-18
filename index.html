@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4ef">
+  <meta name="description" content="A little garden made of code: a pink tulip bouquet drawn one character at a time in Python.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A little garden, written in code">
+  <meta property="og:description" content="Twelve tulips, soft evening light, and a whole lot of tiny characters.">
+  <title>A little garden, written in code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <nav class="topbar" aria-label="Main navigation">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">✳</span> little things, made</a>
+      <a class="nav-link" href="#about">About the piece <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> A small creative coding project</p>
+        <h1>A little garden,<br><em>written in code.</em></h1>
+        <p class="intro">Twelve pink tulips gathered in paper, catching the last warm light of the day. Every petal and drifting speck is drawn from tiny bits of Python.</p>
+        <a class="button" href="https://github.com/Morning-star08/tulip-bouquet/blob/main/tulip_bouquet.py" target="_blank" rel="noreferrer">See how it was made <span aria-hidden="true">↗</span></a>
+        <p class="caption">Made with Python · Pygame · a little patience</p>
+      </div>
+
+      <div class="art-card" aria-label="An animated illustration of a pink tulip bouquet wrapped in paper">
+        <div class="art-top"><span>FIELD NOTES&nbsp; / &nbsp;001</span><span>SPRING, AT DUSK</span></div>
+        <svg class="bouquet" viewBox="0 0 520 610" role="img" aria-labelledby="bouquet-title">
+          <title id="bouquet-title">Pink tulips in a paper bouquet</title>
+          <defs>
+            <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e8d4"/><stop offset="1" stop-color="#d9b99c"/></linearGradient>
+            <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd9df"/><stop offset=".52" stop-color="#ee7896"/><stop offset="1" stop-color="#bd3f69"/></linearGradient>
+            <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#759564"/><stop offset="1" stop-color="#314f3c"/></linearGradient>
+            <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+          </defs>
+          <ellipse cx="264" cy="503" rx="175" ry="44" fill="#e9b789" opacity=".3" filter="url(#blur)"/>
+          <g class="fireflies" fill="#efc987"><circle cx="87" cy="206" r="2.3"/><circle cx="424" cy="173" r="2"/><circle cx="389" cy="279" r="1.8"/><circle cx="116" cy="330" r="1.7"/><circle cx="359" cy="105" r="1.6"/><circle cx="151" cy="118" r="1.8"/></g>
+          <g fill="none" stroke="#526d4b" stroke-width="5" stroke-linecap="round">
+            <path d="M245 424 Q203 303 139 149"/><path d="M248 422 Q221 276 207 107"/><path d="M254 421 Q264 255 281 85"/><path d="M258 423 Q317 278 358 126"/><path d="M263 422 Q355 335 400 204"/><path d="M239 423 Q175 329 99 239"/><path d="M265 422 Q295 325 323 204"/>
+          </g>
+          <g fill="url(#leaf)" stroke="#3a5a43" stroke-width="1.5">
+            <path d="M237 390 Q146 369 132 295 Q200 319 237 390Z"/><path d="M251 384 Q274 290 352 271 Q314 343 251 384Z"/><path d="M254 414 Q171 412 119 362 Q201 363 254 414Z"/><path d="M265 407 Q325 339 398 352 Q340 395 265 407Z"/>
+          </g>
+          <g class="heads" stroke="#b84c6c" stroke-width="2.5" stroke-linejoin="round">
+            <g transform="translate(139 145) scale(.72)"><path fill="url(#petal)" d="M-42 8 Q-52-43-23-59 Q-8-62 0-31 Q10-70 31-58 Q53-37 40 8 Q22 29 0 21 Q-22 31-42 8Z"/><path fill="#f9bbc6" d="M-32 3Q-34-31-18-41L-9 6Z" opacity=".62"/><path d="M-37-5Q0 5 37-5" fill="none" opacity=".4"/></g>
+            <g transform="translate(207 105) scale(.82)"><path fill="url(#petal)" d="M-42 8 Q-52-43-23-59 Q-8-62 0-31 Q10-70 31-58 Q53-37 40 8 Q22 29 0 21 Q-22 31-42 8Z"/><path fill="#f9bbc6" d="M-32 3Q-34-31-18-41L-9 6Z" opacity=".62"/><path d="M-37-5Q0 5 37-5" fill="none" opacity=".4"/></g>
+            <g transform="translate(281 83) scale(.91)"><path fill="url(#petal)" d="M-42 8 Q-52-43-23-59 Q-8-62 0-31 Q10-70 31-58 Q53-37 40 8 Q22 29 0 21 Q-22 31-42 8Z"/><path fill="#f9bbc6" d="M-32 3Q-34-31-18-41L-9 6Z" opacity=".62"/><path d="M-37-5Q0 5 37-5" fill="none" opacity=".4"/></g>
+            <g transform="translate(358 125) scale(.76)"><path fill="url(#petal)" d="M-42 8 Q-52-43-23-59 Q-8-62 0-31 Q10-70 31-58 Q53-37 40 8 Q22 29 0 21 Q-22 31-42 8Z"/><path fill="#f9bbc6" d="M-32 3Q-34-31-18-41L-9 6Z" opacity=".62"/><path d="M-37-5Q0 5 37-5" fill="none" opacity=".4"/></g>
+            <g transform="translate(400 202) scale(.67)"><path fill="url(#petal)" d="M-42 8 Q-52-43-23-59 Q-8-62 0-31 Q10-70 31-58 Q53-37 40 8 Q22 29 0 21 Q-22 31-42 8Z"/><path fill="#f9bbc6" d="M-32 3Q-34-31-18-41L-9 6Z" opacity=".62"/><path d="M-37-5Q0 5 37-5" fill="none" opacity=".4"/></g>
+            <g transform="translate(99 237) scale(.64)"><path fill="url(#petal)" d="M-42 8 Q-52-43-23-59 Q-8-62 0-31 Q10-70 31-58 Q53-37 40 8 Q22 29 0 21 Q-22 31-42 8Z"/><path fill="#f9bbc6" d="M-32 3Q-34-31-18-41L-9 6Z" opacity=".62"/><path d="M-37-5Q0 5 37-5" fill="none" opacity=".4"/></g>
+            <g transform="translate(323 202) scale(.62)"><path fill="url(#petal)" d="M-42 8 Q-52-43-23-59 Q-8-62 0-31 Q10-70 31-58 Q53-37 40 8 Q22 29 0 21 Q-22 31-42 8Z"/><path fill="#f9bbc6" d="M-32 3Q-34-31-18-41L-9 6Z" opacity=".62"/><path d="M-37-5Q0 5 37-5" fill="none" opacity=".4"/></g>
+          </g>
+          <path d="M128 375 Q257 420 388 360 L346 518 Q256 559 173 514Z" fill="url(#paper)" stroke="#c7a98f" stroke-width="2"/>
+          <path d="M128 375 Q201 413 256 393 L218 535 Q191 526 173 514Z" fill="#fff4df" opacity=".48"/>
+          <path d="M143 382 Q256 429 375 370" fill="none" stroke="#fff8e9" stroke-width="5" opacity=".76"/>
+          <path d="M163 393 Q224 452 218 532M342 386 Q292 454 296 539" fill="none" stroke="#b99477" stroke-width="2" opacity=".4"/>
+          <g class="ribbon"><path d="M257 452 C211 409 183 446 232 469 C190 492 228 511 260 470 C287 518 322 493 281 468 C330 433 294 410 257 452Z" fill="#cf7480" stroke="#a94f64" stroke-width="2"/><circle cx="258" cy="462" r="10" fill="#e39aa0"/></g>
+          <path d="M246 463 Q230 489 223 515 M271 465 Q287 490 298 514" fill="none" stroke="#b96070" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="art-bottom"><span>12 TULIPS</span><span>DRAWN WITH CODE &nbsp;✳</span></div>
+      </div>
+      <span class="side-note">A DIGITAL BOUQUET &nbsp;·&nbsp; MADE TO MAKE SOMEONE SMILE</span>
+    </section>
+
+    <section class="note" id="about">
+      <div class="note-index">01 <span>—</span> THE IDEA</div>
+      <div class="note-body">
+        <h2>Not pixels. Petals.</h2>
+        <p>The original piece is a little experiment in seeing what code can feel like. A Python program builds a bouquet from petals, leaves, paper and ribbon, then paints the whole scene using text characters. It even has a gentle loop, drifting pollen and a sunset glow.</p>
+        <div class="details"><div><span class="detail-label">THE TOOLKIT</span><span>Python + Pygame</span></div><div><span class="detail-label">IN THE BOUQUET</span><span>12 tulips · 20 leaves</span></div><div><span class="detail-label">A LITTLE EXTRA</span><span>70 glowing specks</span></div></div>
+      </div>
+    </section>
+
+    <footer><span>Made with care, and a few thousand characters.</span><a href="https://github.com/Morning-star08/tulip-bouquet" target="_blank" rel="noreferrer">View the project on GitHub ↗</a></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
