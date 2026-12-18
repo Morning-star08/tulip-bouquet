@@ -14,6 +14,7 @@ VIDEO_SCALE = 4 / 3
 FPS = 30
 VIDEO_FOLDER = "video"
 INTRO_SECONDS = 4.0
+DEDICATION_SECONDS = 4.0
 LOOP_SECONDS = 11.0
 BACKGROUND = (5, 5, 5)
 SEED = 7
@@ -636,8 +637,9 @@ class Painter:
             self.tokens[i, :len(text)] = [chars.index(c) for c in text]
 
     def draw(self, seconds: float) -> pygame.Surface:
-        phase = TAU * (seconds - INTRO_SECONDS) / LOOP_SECONDS
-        t = seconds / INTRO_SECONDS if INTRO_SECONDS > 0 else 1.0
+        build_time = max(0.0, seconds - DEDICATION_SECONDS)
+        phase = TAU * (build_time - INTRO_SECONDS) / LOOP_SECONDS
+        t = build_time / INTRO_SECONDS if INTRO_SECONDS > 0 else 1.0
         color, material, bloom = self.scene.render(phase, min(t, 1.0))
         rows, cols = np.indices(material.shape)
         light = color @ np.array([0.30, 0.59, 0.11])
@@ -654,13 +656,14 @@ class Painter:
         self.canvas.blit(self.mask, (0, 0), special_flags=pygame.BLEND_RGB_MAX)
         self._draw_dust(phase, min(t, 1.0), material)
         self._draw_dedication(seconds)
-        self._draw_hud(bloom, int((char != self.blank).sum()))
+        if seconds >= DEDICATION_SECONDS:
+            self._draw_hud(bloom, int((char != self.blank).sum()))
         return self.canvas
 
     def _draw_dedication(self, seconds: float) -> None:
         """Write a personal title over the bouquet as its opening forms."""
         fade_in = float(smoothstep(0.0, 0.45, seconds))
-        fade_out = 1.0 - float(smoothstep(7.0, 8.0, seconds))
+        fade_out = 1.0 - float(smoothstep(3.15, DEDICATION_SECONDS, seconds))
         alpha = round(238 * fade_in * fade_out)
         if alpha <= 0:
             return
@@ -673,7 +676,8 @@ class Painter:
 
         surface = pygame.Surface(self.size, pygame.SRCALPHA)
         center_x = self.size[0] // 2
-        y = round(self.size[1] * 0.115)
+        block_height = self.dedication_kicker_font.get_linesize() + self.dedication_name_font.get_linesize()
+        y = self.size[1] // 2 - block_height // 2
         if first:
             label = self.dedication_kicker_font.render(first, True, (255, 235, 215))
             label.set_alpha(alpha)
@@ -681,10 +685,11 @@ class Painter:
         if name:
             signature = self.dedication_name_font.render(name, True, (255, 190, 191))
             signature.set_alpha(alpha)
-            surface.blit(signature, signature.get_rect(center=(center_x, y + round(48 * self.k))))
+            name_y = y + self.dedication_kicker_font.get_linesize() + self.dedication_name_font.get_linesize() // 2
+            surface.blit(signature, signature.get_rect(center=(center_x, name_y)))
         if seconds > name_start + 0.9:
             sparkle_alpha = round(alpha * (0.55 + 0.45 * math.sin(seconds * 3.2)))
-            sx, sy = center_x, y + round(81 * self.k)
+            sx, sy = center_x, name_y + self.dedication_name_font.get_linesize() // 2 + round(16 * self.k)
             pygame.draw.polygon(surface, (255, 218, 167, sparkle_alpha),
                                 ((sx, sy - 8), (sx + 2, sy - 2), (sx + 8, sy),
                                  (sx + 2, sy + 2), (sx, sy + 8), (sx - 2, sy + 2),
@@ -735,7 +740,7 @@ class Exporter:
     def __init__(self, mode: str):
         import imageio.v2 as imageio
         codec, pixfmt, params = self.MODES[mode]
-        self.total = round((INTRO_SECONDS + LOOP_SECONDS) * FPS)
+        self.total = round((DEDICATION_SECONDS + INTRO_SECONDS + LOOP_SECONDS) * FPS)
         self.index = 0
         script = Path(__file__).resolve()
         suffix = "" if mode == "social" else f"_{mode}"
